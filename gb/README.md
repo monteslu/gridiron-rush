@@ -6,7 +6,13 @@
 | --- | --- |
 | <img src="title.png" width="380" alt="Game Boy title screen"> | <img src="gameplay.png" width="380" alt="Game Boy gameplay"> |
 
-Open the 32 KiB monochrome cartridge in Gambatte with the boot ROM disabled. This edition has no save file. The build removes the logo that rgbfix writes into the header and recalculates the checksums. A stock Game Boy boot ROM will reject this image.
+Open the 32 KiB monochrome cartridge in Gambatte and press Start or A. This edition has no save file.
+
+### RetroDECK
+
+Use **v1.0.1 or newer** if you see a green screen with only the ® symbol. Replace the old `Rush.gb` and launch it again. You can leave the Game Boy bootloader enabled. If you disabled it just for v1.0.0, that workaround is no longer needed.
+
+The build preserves the standard 48-byte Nintendo logo field written by rgbfix, sets the cartridge title and recalculates both checksums. The boot ROM itself is external. The build and test commands verify the logo fingerprint because a core that skips the boot sequence can miss a bad header.
 
 The triangle marks the player you control. Your team wears dark jerseys. Play two accelerated halves against the computer. The sidebar shows both scores, the clock, the down and the yards needed.
 

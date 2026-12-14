@@ -68,12 +68,17 @@ def prepare(platform, work, checks=False):
         "main.c": str(main), "n64.c": str(src / "n64.c"), "music.s": str(music)}}
 
 
-def clean_gb(data):
-    # rgbfix inserts a vendor logo. Ship a boot-ROM-free emulator image.
+# Fingerprint the 48 bytes inserted by rgbfix. Emulators that skip the
+# startup sequence can run a cart even if this field has been erased.
+GB_LOGO_SHA256 = "daf4cabdc852baa0291849203f0b41fd0b4ecd58e0d7aff4a509f5de4d7f9a2e"
+
+
+def finalize_gb(data):
     cart = bytearray(data)
     if len(cart) != 32768:
         raise SystemExit("Unexpected GB size")
-    cart[0x104:0x134] = bytes(48)
+    if hashlib.sha256(cart[0x104:0x134]).hexdigest() != GB_LOGO_SHA256:
+        raise SystemExit("Invalid Game Boy boot logo. Check the romdev rgbfix step.")
     cart[0x134:0x144] = b"GRIDIRON RUSH".ljust(16, b"\0")
     cart[0x14D] = (-sum(cart[0x134:0x14D]) - 25) & 255
     cart[0x14E:0x150] = bytes(2)
@@ -92,7 +97,7 @@ def build(platform):
             outputPath=str(raw), inline=False, **args)
         data = raw.read_bytes()
         if platform == "gb":
-            data = clean_gb(data)
+            data = finalize_gb(data)
         if not data:
             raise SystemExit(f"Empty output for {platform}")
         target.write_bytes(data)
@@ -106,7 +111,7 @@ def test(platform):
     target = OUT / FILES[platform]
     if not target.is_file():
         raise SystemExit(f"Build {platform} first")
-    if platform == "gb" and clean_gb(target.read_bytes()) != target.read_bytes():
+    if platform == "gb" and finalize_gb(target.read_bytes()) != target.read_bytes():
         raise SystemExit("Unexpected Game Boy header or checksum")
     work = OUT / platform
     work.mkdir(parents=True, exist_ok=True)

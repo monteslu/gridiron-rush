@@ -11,9 +11,9 @@ Download one file from the [latest GitHub release](https://github.com/monteslu/g
 | [Nintendo 64](n64/) | [GridironRush64.z64](https://github.com/monteslu/gridiron-rush/releases/latest/download/GridironRush64.z64) | 1–2 | Use Glide64 with RSP HLE. Press Start to pick a rival. |
 | [Super Nintendo](snes/) | [GridironRush.sfc](https://github.com/monteslu/gridiron-rush/releases/latest/download/GridironRush.sfc) | 1–2 | Open in Snes9x. Select toggles local multiplayer. |
 | [Commodore 64](c64/) | [Rush.prg](https://github.com/monteslu/gridiron-rush/releases/latest/download/Rush.prg) | 1 | Autostart in VICE and press Fire on joystick port 2. |
-| [Game Boy](gb/) | [Rush.gb](https://github.com/monteslu/gridiron-rush/releases/latest/download/Rush.gb) | 1 | Open in Gambatte with the boot ROM disabled. Press Start. |
+| [Game Boy](gb/) | [Rush.gb](https://github.com/monteslu/gridiron-rush/releases/latest/download/Rush.gb) | 1 | Open in Gambatte and press Start or A. |
 
-**Compatibility** · The Game Boy release omits the vendor logo, so the original startup check will reject it. The N64 edition uses high-level emulation. Testing used emulators. Physical hardware and complete two-controller games remain unverified.
+**Compatibility** · Game Boy v1.0.1 fixes the startup hang with the bootloader enabled. [RetroDECK notes](gb/#retrodeck). The N64 edition uses high-level emulation. Testing used emulators. Physical hardware and complete two-controller games remain unverified.
 
 | Nintendo 64 | Super Nintendo |
 | --- | --- |
